@@ -1,0 +1,10 @@
+export type Status='planned'|'active'|'completed'|'cancelled';
+export type ApprovalStatus='none'|'pending'|'approved'|'rejected'|'revision_requested';
+export type Driver={id:string;name:string;code:string;phone:string;email:string;status:'active'|'inactive';score:number;avatar?:string};
+export type Vehicle={id:string;reg:string;make:string;model:string;type:string;fuel:string;status:'active'|'inactive'|'maintenance';odometer:number};
+export type Trip={id:string;origin:string;destination:string;driverId:string;vehicleId:string;date:string;distance:number;status:Status;source:'gps'|'simulation';budgetStatus:ApprovalStatus;expenseStatus:ApprovalStatus;revenueStatus:'none'|'pending'|'verified'|'rejected';closure:'open'|'closed';score:number;speeding:number;braking:number;acceleration:number;lastLat:number;lastLng:number;lastSeen:number;speed:number;duration:number;category:string;};
+export type Expense={id:string;tripId:string;driverId:string;category:string;amount:number;date:string;status:ApprovalStatus;reason?:string;revision:number;receipt:string;anomaly?:boolean;anomalyReason?:string};
+export type Budget={id:string;tripId:string;amount:number;status:ApprovalStatus;kind:'initial'|'increase';reason:string;revision:number};
+export type Revenue={id:string;tripId:string;expected:number;received:number;status:'pending'|'verified'|'rejected';customer:string;};
+export type Advance={id:string;tripId:string;amount:number;date:string;note:string};
+export type Approval={id:string;type:'Budget'|'Budget Increase'|'Expense'|'Revenue';recordId:string;tripId:string;submitter:string;status:string;amount:number;reason?:string;date:string};
